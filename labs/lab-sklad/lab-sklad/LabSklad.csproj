@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LabSklad</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Nullable-ссылки выключены: это тема модуля 3, пока она только мешала бы предупреждениями -->
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Без этого sklad.csv не попадёт в папку сборки, и на шаге 4 будет FileNotFoundException -->
+    <None Update="sklad.csv">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
