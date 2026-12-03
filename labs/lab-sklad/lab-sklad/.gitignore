@@ -10,3 +10,4 @@ report.csv
 .vs/
 .vscode/
 *.user
+*.slnx
