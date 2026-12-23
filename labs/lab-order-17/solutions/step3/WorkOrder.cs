@@ -1,0 +1,41 @@
+public class WorkOrder
+{
+    public int Number { get; }
+    public string EquipmentCode { get; }
+    public OrderStatus Status { get; private set; } = OrderStatus.Created;
+    public string Team { get; private set; } = "";
+
+    public WorkOrder(int number, string equipmentCode)
+    {
+        Number = number;
+        EquipmentCode = equipmentCode;
+    }
+
+    public string Describe()
+    {
+        return $"№{Number} | {EquipmentCode} | {Status}";
+    }
+
+    public bool Assign(string team)
+    {
+        if (Status != OrderStatus.Created || string.IsNullOrWhiteSpace(team))
+        {
+            return false;
+        }
+
+        Team = team;
+        Status = OrderStatus.Assigned;
+        return true;
+    }
+
+    public bool Start()
+    {
+        if (Status != OrderStatus.Assigned)
+        {
+            return false;
+        }
+
+        Status = OrderStatus.InProgress;
+        return true;
+    }
+}
