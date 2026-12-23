@@ -1,0 +1,1372 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Заявка №17 · C# Campus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#16273a;--blue:#174bbb;--pale:#e9f0ff;--muted:#536579;--line:#d9e1eb;--bg:#f5f7fb;--green:#0b6254;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 'Segoe UI',Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,pre:focus-visible{outline:3px solid #fb9813;outline-offset:3px}
+button,a,label,summary{touch-action:manipulation}
+.top{background:#12263c;color:#fff}.topin,.wrap{width:min(1160px,94%);margin:auto;display:flex;align-items:center;justify-content:space-between}
+.topin{height:70px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;letter-spacing:-.5px;color:white;text-decoration:none}
+.brand b{font:700 15px var(--mono);background:#f4bd56;color:#12263c;padding:7px;border-radius:8px}
+.stamp{display:flex;gap:14px;align-items:center;color:#d2deeb;font-size:14px}.stamp span{font:600 14px var(--mono);border-left:1px solid #50637b;padding-left:14px}
+.wrap{align-items:start;gap:32px;justify-content:center;margin:32px auto 72px}
+aside{flex:0 0 250px;padding-top:9px;position:sticky;top:14px;max-height:calc(100vh - 30px);overflow:auto}
+.progress-top{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:650}
+#tally{font:600 13px var(--mono);color:var(--muted)}.track{display:flex;height:5px;background:#dae3f0;border-radius:5px;overflow:hidden;margin-top:8px}
+#bar{background:var(--green);width:0}.subtitle,.label,.eyebrow,.pair span{font:bold 12px/1.5 var(--mono);color:var(--muted);letter-spacing:1.1px}
+.subtitle{margin:23px 0 8px;text-transform:uppercase}.step{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.32;font-weight:550;padding:11px 9px;color:var(--ink);text-decoration:none;border-radius:8px;margin:2px 0}
+.step b{border:1px solid #bcc9d9;color:#4b5e74;border-radius:50%;height:25px;min-width:25px;text-align:center;font:600 13px/23px var(--mono)}
+.step:hover{background:#eaf0f8}.step[aria-current=step]{color:#1747ad;background:#e0eafe;font-weight:700}
+.step[aria-current=step] b{background:#1b50c0;color:white;border-color:#1b50c0}.step.pass b{background:var(--green);border-color:var(--green);color:white}
+.step small{margin-left:auto;font:13px var(--mono);color:#53667d}
+.tip{border-top:1px solid var(--line);padding:17px 6px;color:var(--muted);font-size:13px;line-height:1.55}
+main{min-width:0;flex:auto;max-width:854px}article{background:white;padding:42px 52px 34px;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px #20344805;overflow-wrap:anywhere}
+.js article[hidden]{display:none}header{padding-bottom:23px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.label{color:var(--blue);display:flex;align-items:center;gap:10px}.label:before{content:"";width:23px;height:4px;background:#ecaa35}
+h1,h2,h3{line-height:1.18;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.1vw,43px);margin:13px 0 10px}#p0 h1{font-size:clamp(38px,4.7vw,58px)}
+h2{font-size:26px;margin:38px 0 15px}h3{font-size:23px;margin:9px 0 15px}.lead{font-size:19px;color:var(--muted);line-height:1.45;margin:0}
+p{margin:14px 0}li{margin:7px 0}ol,ul{padding-left:25px}
+blockquote{margin:19px 0;padding:6px 22px;border-left:4px solid #e8a93a;background:#fff8e9;border-radius:0 8px 8px 0}blockquote p{margin:9px 0}
+code{font: .91em/1.45 var(--mono);background:#edf2f9;color:#143a75;padding:.09em .23em;border-radius:4px}
+.snippet{background:#12263c;border-radius:9px;overflow:hidden;margin:18px 0;color:#e6eef9}
+.snippet .row{display:flex;justify-content:space-between;align-items:center;padding:6px 14px 6px 19px;border-bottom:1px solid #ffffff22;color:#a9c3e8;font:600 13px var(--mono)}
+.snippet pre{margin:0;white-space:pre;overflow:auto;padding:15px 19px 19px;font:14px/1.62 var(--mono)}
+pre code{font:inherit;color:inherit;padding:0;background:transparent}
+.copy{border:0;border-radius:5px;padding:6px 9px;color:#d6e3f7;background:#ffffff0f;font:13px 'Segoe UI',Arial,sans-serif}
+.copy:hover{background:#ffffff25}.text .row{color:#92dfc3}.text code{color:#dcfaed}
+.k,.kt,.kd,.kc,.kr,.kn{color:#95c9ff}.s,.s1,.s2,.se,.sa,.sc{color:#ffd48d}.c1,.cm,.c{color:#a2c1bf}.nf,.nc{color:#8fe1da}.mi,.m{color:#ffd48d}
+.twrap{max-width:100%;overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.48;overflow-wrap:normal}th,td{text-align:left;padding:11px 14px;vertical-align:top}
+th{background:#edf2f9;font-weight:650}td{border-top:1px solid var(--line)}td code{white-space:nowrap}
+details{border:1px solid #cfdaeb;border-radius:8px;padding:0 16px;margin:13px 0;background:#f8faff}summary{color:#174493;font-size:16px;font-weight:600;cursor:pointer;padding:13px 0}
+details[open] summary{border-bottom:1px solid var(--line)}details[open] details:not([open]) summary{border:0}details details{background:white}
+.solution{margin-top:32px;background:#f3f7f8;border-color:#dbe2e5}.solution>summary{color:#425764}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.pair>div{display:flex;align-items:start;flex-direction:column;gap:7px;border-radius:10px;background:white;border:1px solid #cad6e8;padding:16px 20px}
+.pair strong{font:600 22px/1.45 var(--mono);letter-spacing:-.7px}.pair em{padding:3px 11px;font-weight:600;font-size:14px;border-radius:20px;background:#fff1ce;color:#7b4a02;font-style:normal}
+#p0 .pair>div+div em,.pair em.active{background:#d5f3e8;color:#0f624e}
+.sim{margin:24px 0;border:1px solid #bacfea;border-radius:12px;background:#f2f7ff;padding:23px;line-height:1.5;font-size:16px}.eyebrow{color:#2258a1}
+.sim button,.next,.prev{font-size:15px;font-weight:600;border-radius:7px;padding:10px 15px;border:1px solid var(--blue);color:white;background:var(--blue);text-decoration:none}
+.actions,.pick,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pick button,.minor,.prev,.sim .minor{background:white;color:#204785;border-color:#b9cce6}
+.pick button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#e4eeff}
+.sim button:hover,.next:hover,.prev:hover{filter:brightness(.94)}.sim .msg{background:white;border-radius:5px;padding:11px 15px;margin:15px 0 0;border-left:3px solid #8094b8}
+.sim .msg.ok{border-color:#0b8069;color:var(--green)}.sim .msg.no{border-color:#c05d35;color:#973914}
+.sim .saved{font-size:14px;margin:12px 0 0}.line{display:flex;gap:4px;flex-wrap:wrap;margin:17px 0}
+.line span{padding:8px 11px;background:#e0e8f5;color:#425773;border-radius:6px;font:600 14px var(--mono)}
+.line span.on{background:#0b6457;color:#fff}input[type=text]{width:100%;padding:10px 13px;border-radius:6px;border:1px solid #9eb4d0;margin:6px 0 0;background:white}
+label{cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);vertical-align:middle}
+.task-list{list-style:none;padding:0}.task-list label{display:block}footer{border-top:1px solid var(--line);margin:30px 0 3px;padding-top:22px;justify-content:space-between;font-size:15px}
+.next{margin-left:auto}.prev{margin-right:auto}.mobnav{display:none}.fine{font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:1000px){.wrap{gap:18px}aside{flex-basis:218px}article{padding:30px 26px}.step{gap:7px;font-size:13px}}
+@media(max-width:820px){.topin{height:59px}.wrap{display:block;margin:16px auto 38px;width:95%}aside{position:static;max-height:none;overflow:visible;padding:0 6px}.mobnav{display:block;width:100%;border:1px solid #c5d2e5;background:white;color:var(--ink);border-radius:7px;padding:8px 12px;margin:13px 0;text-align:left;font-weight:600;font-size:15px}.js nav:not(.show){display:none}.stamp{font-size:12px}.stamp span{display:none}.tip{display:none}nav{margin-bottom:18px}.subtitle{margin-top:14px}.step{font-size:15px}h2{font-size:23px}article{padding:25px 19px}body{font-size:16px}.lead{font-size:17px}.sim{padding:14px}.pair{gap:8px}.pair>div{padding:12px 10px}.pair strong{font-size:17px}.pair span{font-size:11px;letter-spacing:.2px}.pair em{font-size:13px;padding:3px 7px}.snippet pre{font-size:13px;padding:13px 12px}details{padding:0 12px}.actions button,.pick button{flex-grow:1;font-size:14px}td,th{padding:9px 10px}table{font-size:14px}footer label{width:100%;order:-1;margin-bottom:9px}.brand{font-size:18px}}
+@media(max-width:390px){.pair strong{font-size:15px}.pair span{font-size:10px}.sim .pair{grid-template-columns:1fr}.label{font-size:11px;letter-spacing:.6px}article{padding:20px 14px}}
+@media print{.top,aside,.copy,footer,.sim,.fine,.solution{display:none!important}.wrap,article,main{display:block!important;max-width:none;width:100%;margin:0;padding:0;border:0;box-shadow:none}body{background:white;font-size:11pt}article{break-before:page}article:first-child{break-before:auto}h1,h2,h3{break-after:avoid}.snippet,.snippet .row,pre code,pre code span{background:white!important;color:#16273a!important}pre,.snippet pre{font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere}.snippet,blockquote,tr,.pair{break-inside:avoid}.twrap{overflow:visible}td code{white-space:normal}details:not([open]){display:none}}
+html:not(.js) .copy,html:not(.js) .sim,html:not(.js) .progress-top,html:not(.js) .track,html:not(.js) .mobnav,html:not(.js) footer label{display:none}
+</style></head>
+<body>
+<div class="top"><div class="topin"><a href="#p0" class="brand"><b>C#</b> Campus</a><div class="stamp">Практикум по ООП <span>АО «ПМЗ» / ТОиР</span></div></div></div>
+<div class="wrap"><aside>
+<div class="progress-top"><span>Мой прогресс</span><span id="tally" aria-live="polite">0 из 7</span></div><div class="track"><div id="bar"></div></div>
+<button class="mobnav" aria-expanded="false" aria-controls="nav">Этапы работы ▾</button><nav id="nav"><div class="subtitle">Занятие 1</div><a href="#p0" class="step"><b>•</b><span>Старт</span><small>5′</small></a><a href="#p1" class="step"><b>1</b><span>Две заявки</span><small>12′</small></a><a href="#p2" class="step"><b>2</b><span>Один номер, две карточки</span><small>12′</small></a><a href="#p3" class="step"><b>3</b><span>Кто меняет статус</span><small>21′</small></a><div class="subtitle">Занятие 2</div><a href="#p4" class="step"><b>4</b><span>Ремонт и приёмка</span><small>16′</small></a><a href="#p5" class="step"><b>5</b><span>Авария или плановое ТО</span><small>18′</small></a><a href="#p6" class="step"><b>6</b><span>Общее табло</span><small>11′</small></a><a href="#p7" class="step"><b>7</b><span>Третий звонок</span><small>15′</small></a></nav>
+<p class="tip">Примеры в браузере показывают поведение объектов. Код C# запускай в терминале через <code>dotnet run</code>.</p>
+</aside><main><noscript><p>Все задания и решения доступны ниже. Скачай HTML-файл и открой его в браузере с включённым JavaScript, чтобы использовать тренажёры.</p></noscript><article id="p0" data-i="0"><header><div class="label">СТАРТ &nbsp; / &nbsp; ДВА ЗАНЯТИЯ ПО 60 МИНУТ</div><h1>Заявка №17</h1><p class="lead">Почему у мастера и бригады разные статусы?</p></header><p>В 08:05 в первом цехе остановился токарный станок 16К20. Оборвался ремень. Мастер Иванов завёл заявку №17 на станок <code>EQ-001</code>.</p>
+<p>В 08:10 по рации слышно два голоса.</p>
+<blockquote>
+<p><strong>Мастер.</strong> Первая бригада, вы ещё не начали? У меня на экране «Создана».</p>
+<p><strong>Бригадир.</strong> Мы уже у станка. У нас «В работе». Номер семнадцать, всё верно.</p>
+</blockquote><div class="pair"><div><span>МАСТЕР &nbsp; / &nbsp; 08:10</span><strong>№17 &nbsp; EQ-001</strong><em>Создана</em></div><div><span>БРИГАДА &nbsp; / &nbsp; 08:10</span><strong>№17 &nbsp; EQ-001</strong><em>В работе</em></div></div>
+<p>Оба смотрят на заявку №17. Оба говорят правду. Интернет работает. Что тогда случилось?</p>
+<p>К концу первого занятия ты сможешь показать пальцем на строку, из-за которой это произошло. А потом напишешь табло, где рядом будут видны аварийный ремонт и плановое техническое обслуживание (ТО).</p>
+<h2>Перед началом</h2>
+<p>Тебе пригодятся переменные, условия <code>if</code>, методы, <code>return</code> и цикл <code>foreach</code>. С классами разберёмся по ходу дела. Мы работаем в одной консольной программе. Мастер и бригада пока сидят за одним компьютером.</p>
+<p><strong>Если ты открыл только HTML-файл,</strong> переходи к блоку со стартовыми файлами ниже.</p>
+<ol type="1">
+<li>Распакуй архив. Скопируй папку <code>start</code> целиком и назови копию <code>my-order</code>. Папки должны лежать рядом. В копии останется твоя работа.</li>
+<li>В VS Code открой через <strong>File → Open Folder</strong> именно папку <code>my-order</code>. В ней должны лежать <code>Order17.csproj</code>, <code>WorkOrder.cs</code> и <code>Program.cs</code>.</li>
+<li>Открой <strong>Terminal → New Terminal</strong>. Проверь, что установлен .NET 10 SDK, и запусти программу.</li>
+</ol>
+<div class="snippet powershell"><div class="row"><span>PowerShell</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>dotnet --version
+dotnet run</code></pre></div>
+<p>Первая команда покажет версию вида <code>10.0.xxx</code>. Вторая выведет карточку.</p>
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>№17 | EQ-001 | Создана</code></pre></div>
+<p><strong>Если ты открыл только конспект.</strong> Создай папку проекта командой <code>dotnet new console -n my-order -f net10.0</code>, перейди в неё командой <code>cd my-order</code>. Скопируй два файла из раскрывающегося блока ниже. Полностью замени содержимое <code>Program.cs</code>.</p>
+<details>
+<summary>Стартовые файлы для тех, у кого нет архива</summary>
+
+<p><strong>WorkOrder.cs</strong></p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Создана"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><strong>Program.cs</strong></p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"№{order.Number} | {order.EquipmentCode} | {order.Status}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+</details>
+
+<h2>Как проходить работу</h2>
+<p>Сначала предскажи, что увидишь. Затем набери код, сохрани все файлы и выполни <code>dotnet run</code>. Ответы открывай после попытки. Если застрял, вернись к последнему рабочему шагу. Попробуй объяснить соседу одну строку, которая изменила результат.</p>
+<p>Когда в задании написано «замени код в Main», оставляй сам метод, его фигурные скобки и строку <code>Console.OutputEncoding = Encoding.UTF8;</code>. Новый код вставляй под ней <strong>вместо предыдущего опыта</strong>. Каждый новый класс создавай в отдельном файле рядом с <code>Program.cs</code>.</p>
+<p>В этом конспекте под каждым шагом можно раскрыть готовый код для сверки. В архиве у каждого шага своя папка с готовым проектом. Если нужна помощь, скопируй подходящую папку из <code>solutions</code> под новым именем рядом с <code>my-order</code> и открой эту копию. Свою попытку сохрани. Не вкладывай один проект внутрь другого.</p>
+<h2>Что показать в конце</h2>
+<p>Покажи, как программа отказывает в преждевременном закрытии заявки. Затем добавь третий вид ремонта, оставив код табло без изменений. Объясни, почему оба результата получились.</p>
+<footer><a class="next" href="#p1">Начать &nbsp; →</a></footer></article>
+<article id="p1" data-i="1"><header><div class="label">ШАГ 01 &nbsp; / &nbsp; 12 МИНУТ</div><h1>Две заявки на одном столе</h1><p class="lead">Класс, объект и конструктор</p></header><p>Мастер получил ещё один звонок. Во втором цехе сварочный автомат <code>EQ-006</code> пора обслужить по графику. Это будет заявка №18. Получится ли завести её, не трогая №17?</p>
+<h2>Прочитай одну строку</h2>
+<p>Открой <code>Program.cs</code>. Найди строку создания заявки.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span></code></pre></div>
+<p>Прочитай её вслух. «Создай заявку с номером 17 на станок EQ-001. Дай мне возможность обращаться к ней по имени order».</p>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>В коде</th>
+<th>На столе мастера</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>class WorkOrder</code></td>
+<td>Образец карточки. Он описывает, какие данные и действия есть у каждой заявки</td>
+</tr>
+<tr class="even">
+<td><code>new WorkOrder(17, "EQ-001")</code></td>
+<td>Появилась одна конкретная карточка. Это <strong>объект</strong></td>
+</tr>
+<tr class="odd">
+<td><code>order</code></td>
+<td>Переменная, через которую мы обращаемся к этому объекту</td>
+</tr>
+<tr class="even">
+<td><code>order.Number</code></td>
+<td>Одно свойство карточки. У этой заявки оно равно 17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Слово <code>var</code> просит компилятор определить тип переменной по выражению справа. Здесь он выберет <code>WorkOrder</code>. Точка в <code>order.Number</code> означает «возьми у этой заявки её номер».</p>
+<p>Открой <code>WorkOrder.cs</code>. У класса есть <strong>конструктор</strong>. Он называется так же, как класс, и вызывается при создании объекта.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">    </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>В строке <code>Number = number;</code> справа лежит число, которое ты передал в круглых скобках. Слева — свойство, в котором заявка сохранит это число. Буквы <code>N</code> и <code>n</code> для C# разные.</p>
+<h2>Сделай сам</h2>
+<p><strong>1. Научи заявку представляться.</strong> Добавь в <code>WorkOrder.cs</code> следующий метод. Поставь его после закрывающей скобки конструктора, перед последней скобкой класса.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Метод — действие, о котором можно попросить объект. Слово <code>string</code> перед названием говорит, что метод вернёт текст. Выводить этот текст на экран будет <code>Console.WriteLine</code>.</p>
+<p>Сравни <code>order.Number</code> и <code>order.Describe()</code>. В первом случае мы читаем значение свойства. Во втором круглые скобки запускают метод. Они пустые, потому что заявка уже знает свой номер, станок и статус.</p>
+<p><strong>2. Создай две заявки.</strong> В <code>Main</code> оставь первую строку с кодировкой. Затем создай заявку №17, назови переменную <code>first</code>. Для второй карточки допиши одну строку самостоятельно.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="c1">// Здесь создай second для заявки №18 на EQ-006.</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">second</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span></code></pre></div>
+<details>
+<summary>Подсказка, если непонятно, с чего начать</summary>
+
+<p>Повтори строку с <code>new</code>. Измени имя переменной и оба значения в скобках. Второй класс создавать не нужно.</p>
+</details>
+
+<h2>Должно получиться</h2>
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>№17 | EQ-001 | Создана
+№18 | EQ-006 | Создана</code></pre></div>
+<h2>Сломай сам за минуту</h2>
+<p>Перед выводом добавь <code>first.Status = "В работе";</code>. Предскажи, что напечатает <strong>вторая</strong> строка. Запусти и проверь.</p>
+<details>
+<summary>Почему изменилась только первая строка?</summary>
+
+<p>Ты дважды написал <code>new WorkOrder</code>. У каждой заявки своя память о состоянии. Когда ты вызвал <code>first.Describe()</code>, метод прочитал свойства первой заявки. Тот же код в <code>second.Describe()</code> прочитал свойства второй.</p>
+</details>
+
+<p>Убери временную строку. Если видишь <code>CS0103</code> рядом с <code>second</code>, проверь, что объявил переменную до вывода и написал её имя одинаково в обоих местах.</p>
+<p><strong>Вопрос напарнику.</strong> В цех пришло ещё 40 заявок. Сколько новых классов <code>WorkOrder</code> придётся написать? Сколько объектов создать?</p>
+<details>
+<summary>Сверить ответ</summary>
+
+<p>Новых классов не понадобится. Для сорока новых заявок создадим сорок объектов по уже известному образцу.</p>
+</details>
+<details class="solution"><summary>Сверить решение шага 1</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">second</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Создана"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p0">← Назад</a><label><input class="done" type="checkbox" value="1"> Этап пройден</label><a class="next" href="#p2">Дальше &nbsp; →</a></footer></article>
+<article id="p2" data-i="2"><header><div class="label">ШАГ 02 &nbsp; / &nbsp; 12 МИНУТ</div><h1>Номер один. А сколько заявок?</h1><p class="lead">Ссылки на объекты</p></header><p>Вернёмся к спору по рации. Вот код, который написал предыдущий диспетчер. Перенеси его в <code>Main</code>. Файл <code>WorkOrder.cs</code> пока не трогай.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">master</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+
+<span class="n">crew</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"В работе"</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Мастер видит    {master.Describe()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Бригада видит   {crew.Describe()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Один объект? {ReferenceEquals(master, crew)}"</span><span class="p">);</span></code></pre></div>
+<p><code>ReferenceEquals(master, crew)</code> задаёт один вопрос. Обе переменные ведут к одному и тому же объекту? Если да, ответ будет <code>True</code>. Если нет — <code>False</code>.</p>
+<p><strong>Стоп.</strong> Закрой ладонью ответ ниже. Сколько раз программа услышала команду <code>new</code>? Что покажет мастер после действия бригады?</p>
+<details>
+<summary>Открыть журнал диспетчера после запуска</summary>
+
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>Мастер видит    №17 | EQ-001 | Создана
+Бригада видит   №17 | EQ-001 | В работе
+Один объект? False</code></pre></div>
+<p>Положи на стол два листка. На каждом напиши «№17, EQ-001, Создана». Передай один соседу и попроси его зачеркнуть «Создана» и написать «В работе». Что изменилось на твоём листке?</p>
+<p>Так и здесь. Второй вызов <code>new</code> создал ещё один объект. Совпадение номера само по себе не объединяет объекты.</p>
+</details>
+
+<h2>Исправь одну строку</h2>
+<p>Мастер уже завёл заявку. Дай бригаде доступ к той, которая есть у мастера. Менять разрешено только строку, начинающуюся с <code>var crew</code>.</p>
+<details>
+<summary>Подсказка 1. Что должно стоять справа от знака равенства?</summary>
+
+<p>Имя переменной, которая уже указывает на нужную заявку. Обойдись без второго <code>new</code>.</p>
+</details>
+
+<details>
+<summary>Подсказка 2. Показать одну строку</summary>
+
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">master</span><span class="p">;</span></code></pre></div>
+<p>Переменная типа <code>WorkOrder</code> хранит ссылку на объект. Присваивание скопировало ссылку. Теперь к одной карточке можно обратиться по двум именам.</p>
+</details>
+
+<h2>Должно получиться</h2>
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>Мастер видит    №17 | EQ-001 | В работе
+Бригада видит   №17 | EQ-001 | В работе
+Один объект? True</code></pre></div>
+<p><strong>Докажи, что разобрался.</strong> После последней строки добавь две команды. Прежде чем запускать, назови номера, которые увидят мастер и бригада.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{master.Number} и {crew.Number}"</span><span class="p">);</span></code></pre></div>
+<details>
+<summary>Ответ и объяснение</summary>
+
+<p>Получится <code>17 и 18</code>. Строка <code>crew.Status = "В работе";</code> меняла <strong>свойство объекта</strong>. Строка <code>crew = new WorkOrder(...);</code> меняет, <strong>к какому объекту ведёт переменная</strong>. Мастер по-прежнему работает с №17.</p>
+</details>
+
+<div class="sim" id="ref">
+<div class="eyebrow">ОПЫТ 01 &nbsp; / &nbsp; ССЫЛКИ</div>
+<h3>Одна карточка или две?</h3>
+<p>Выбери вторую строку программы. Угадай, что увидит мастер, когда бригада начнёт работу, и нажми кнопку.</p>
+<div class="pick"><button data-mode="0" aria-pressed="true">crew = new WorkOrder(…)</button><button data-mode="1" aria-pressed="false">crew = master</button></div>
+<div class="pair"><div><span>МАСТЕР</span><strong id="mref">Карточка А</strong><em id="mstate">Создана</em></div><div><span>БРИГАДА</span><strong id="cref">Карточка Б</strong><em id="cstate">Создана</em></div></div>
+<div class="actions"><button id="change">Бригада начала работу</button><button class="minor" id="refreset">Сначала</button></div>
+<p id="refmsg" class="msg" aria-live="polite">Номер обеих заявок — 17. Буквы А и Б обозначают разные объекты в памяти.</p>
+</div>
+<h2>Ещё одна странность</h2>
+<p>Удали две команды из опыта. Вместо <code>crew.Status = "В работе";</code> напиши <code>crew.Status = "Закрыта";</code> и запусти. Никто не назначил бригаду, не менял ремень и не сдавал отчёт. Почему программа разрешила закрытие?</p>
+<p>Найди в <code>WorkOrder.cs</code> два слова <code>get; set;</code>. На следующем шаге ты поменяешь одно из них. Пока верни значение «В работе».</p>
+<p><strong>Если не сходится.</strong> Когда оба статуса совпадают, но ответ по-прежнему <code>False</code>, ты, вероятно, записал одинаковый текст в две карточки. Проверь строку с <code>var crew</code>.</p>
+<p>В этом опыте обе переменные живут в одном процессе. У двух настоящих компьютеров память разная. В конкурсной системе они получают данные одной заявки по идентификатору через API.</p>
+<details class="solution"><summary>Сверить решение шага 2</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">master</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">master</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">crew</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"В работе"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Мастер видит    {master.Describe()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Бригада видит   {crew.Describe()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Один объект? {ReferenceEquals(master, crew)}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Создана"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p1">← Назад</a><label><input class="done" type="checkbox" value="2"> Этап пройден</label><a class="next" href="#p3">Дальше &nbsp; →</a></footer></article>
+<article id="p3" data-i="3"><header><div class="label">ШАГ 03 &nbsp; / &nbsp; 21 МИНУТА</div><h1>Кто имеет право менять статус?</h1><p class="lead">Инкапсуляция, перечисление и методы</p></header><p>В журнале появилась запись «Закрыта». Бригаду ещё даже не назначили. Мастер просит навести порядок.</p>
+<blockquote>
+<p>Заявку сначала отдаём бригаде. Лишь потом можно начать работу. Если кто-то нажал кнопку дважды, второй раз ничего не меняем.</p>
+</blockquote>
+<h2>Закрой прямую запись</h2>
+<p>В <code>WorkOrder.cs</code> замени в свойстве <code>Status</code> слова <code>get; set;</code> на <code>get; private set;</code>. Оставь старую строку <code>crew.Status = "В работе";</code> в <code>Main</code> и запусти.</p>
+<p>В этот раз <strong>ошибка сборки — ожидаемый результат</strong>. Найди <code>CS0272</code>. Компилятор показывает, где кто-то пытается записать статус в обход заявки.</p>
+<ul>
+<li><code>get</code> даёт возможность прочитать статус.</li>
+<li><code>private set</code> разрешает присваивать значение только из кода самого класса.</li>
+</ul>
+<p>Теперь удали из <code>Main</code> старый опыт, оставив только кодировку. Ограничить запись было легко. Как теперь попросить заявку начать работу?</p>
+<h2>Пять состояний</h2>
+<p>Создай <code>OrderStatus.cs</code> рядом с <code>Program.cs</code>. Напиши в нём перечисление — список именованных состояний.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">OrderStatus</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Created</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Assigned</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InProgress</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Completed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span>
+<span class="p">}</span></code></pre></div>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Имя в коде</th>
+<th>Что произошло</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Created</code></td>
+<td>Мастер создал заявку</td>
+</tr>
+<tr class="even">
+<td><code>Assigned</code></td>
+<td>Бригаду назначили</td>
+</tr>
+<tr class="odd">
+<td><code>InProgress</code></td>
+<td>Бригада приступила к работе</td>
+</tr>
+<tr class="even">
+<td><code>Completed</code></td>
+<td>Бригада закончила и передала отчёт</td>
+</tr>
+<tr class="odd">
+<td><code>Closed</code></td>
+<td>Мастер принял работу</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вместо прежней строки со свойством <code>Status</code> в <code>WorkOrder.cs</code> напиши две строки. Конструктор и <code>Describe()</code> оставь как были.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="n">OrderStatus</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="p">;</span>
+<span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Team</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span></code></pre></div>
+<p>Теперь <code>Status</code> хранит одно из именованных состояний. Печатать будем английское имя, чтобы сравнивать его с кодом. Пустая строка в <code>Team</code> означает, что бригады пока нет.</p>
+<h2>Один метод вместе</h2>
+<p>Добавь в класс <code>WorkOrder</code> метод назначения бригады.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Assign</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">team</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">team</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">team</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Прочитай условие слева направо.</p>
+<ul>
+<li><code>Status != OrderStatus.Created</code> — заявка уже вышла из начального состояния.</li>
+<li><code>||</code> читается «или». Достаточно одной причины для отказа.</li>
+<li><code>string.IsNullOrWhiteSpace(team)</code> проверяет, не передали ли нам пустую строку, одни пробелы или <code>null</code>.</li>
+<li><code>return false;</code> сразу завершает метод. До изменения бригады и статуса дело не дошло.</li>
+</ul>
+<p>Если всё в порядке, метод запоминает имя бригады, меняет статус и возвращает <code>true</code>. Тип результата называется <code>bool</code>. У него два значения. В консоли ты увидишь <code>True</code> или <code>False</code>.</p>
+<h2>Второй метод — твой</h2>
+<p>Рядом с <code>Assign</code> напиши <code>public bool Start()</code>. Он ничего не принимает.</p>
+<ol type="1">
+<li>Если статус отличается от <code>Assigned</code>, сразу верни <code>false</code>.</li>
+<li>В разрешённом случае поставь <code>InProgress</code>.</li>
+<li>Верни <code>true</code>.</li>
+</ol>
+<details>
+<summary>Подсказка. Как начать проверку?</summary>
+
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>После этой скобки до конца метода осталось две команды. Посмотри на последние строки <code>Assign</code>. Название бригады менять уже не нужно.</p>
+</details>
+
+<h2>Проверь на пульте мастера</h2>
+<p>Вставь в <code>Main</code> код ниже. В записи <code>Console.WriteLine($"Повторный старт? {order.Start()}");</code> сначала вызывается метод, затем на экран выводится его ответ. Сам вызов может изменить состояние.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Старт без бригады? {order.Start()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Назначение без имени? {order.Assign("</span><span class="w">   </span><span class="s">")}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Назначение бригады? {order.Assign("</span><span class="n">Бригада</span><span class="w"> </span><span class="err">№</span><span class="mi">1</span><span class="s">")}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Старт после назначения? {order.Start()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Повторный старт? {order.Start()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span></code></pre></div>
+<p>До запуска отметь, какие действия сработают. Первые два отказа означают, что защита работает.</p>
+<details>
+<summary>Должно получиться</summary>
+
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>Старт без бригады? False
+№17 | EQ-001 | Created
+Назначение без имени? False
+Назначение бригады? True
+Старт после назначения? True
+Повторный старт? False
+№17 | EQ-001 | InProgress</code></pre></div>
+<p>После первой попытки статус всё ещё <code>Created</code>. После последней — всё ещё <code>InProgress</code>. Хорошая проверка смотрит и на ответ, и на то, что осталось в объекте.</p>
+</details>
+
+<h2>Сломай сам</h2>
+<p>Временно поменяй проверку в <code>Start()</code> с <code>!=</code> на <code>==</code>. Что теперь произойдёт при первом старте? Проверь и верни <code>!=</code>.</p>
+<details>
+<summary>Разобрать ошибку</summary>
+
+<p>Старт без бригады пройдёт. Условие перед <code>return false</code> описывает, <strong>когда запрещаем</strong>. Перепутав знак, ты запретил единственный правильный случай.</p>
+</details>
+
+<p><strong>Если не сходится.</strong> Ошибка <code>CS0161</code> означает, что не на каждом пути метод вернул ответ. Если компилятор ругается на сравнение со строкой, проверь, что ты написал <code>OrderStatus.Assigned</code> без кавычек.</p>
+<p><strong>Заканчиваем первое занятие.</strong> Попроси напарника показать, где именно заявка защищает себя от повторного старта. Затем закрой файл и объясни, почему одного <code>private set</code> для этого мало.</p>
+<details>
+<summary>Проверить объяснение</summary>
+
+<p><code>private set</code> закрывает прямую запись снаружи. Внутри класса значение по-прежнему можно менять. Поэтому метод <code>Start</code> сам проверяет, разрешён ли переход. Вместе это пример <strong>инкапсуляции</strong>. Заявка хранит данные и контролирует, как с ними можно работать.</p>
+</details>
+<details class="solution"><summary>Сверить решение шага 3</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Старт без бригады? {order.Start()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Назначение без имени? {order.Assign("</span><span class="w">   </span><span class="s">")}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Назначение бригады? {order.Assign("</span><span class="n">Бригада</span><span class="w"> </span><span class="err">№</span><span class="mi">1</span><span class="s">")}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Старт после назначения? {order.Start()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Повторный старт? {order.Start()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">OrderStatus</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Team</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Assign</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">team</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">team</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">team</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>OrderStatus.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">OrderStatus</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Created</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Assigned</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InProgress</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Completed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p2">← Назад</a><label><input class="done" type="checkbox" value="3"> Этап пройден</label><a class="next" href="#p4">Дальше &nbsp; →</a></footer></article>
+<article id="p4" data-i="4"><header><div class="label">ШАГ 04 &nbsp; / &nbsp; 16 МИНУТ</div><h1>Ремень заменили. Заявку уже можно закрыть?</h1><p class="lead">Состояние объекта и правила перехода</p></header><p>09:10. Бригадир сообщает, что ремень заменили. Мастер ещё не принял работу. Значит, ремонт выполнен, а заявка пока открыта.</p>
+<p>У нас уже есть два подходящих статуса. Какой из них нужен в 09:10, а какой — после приёмки в 09:15?</p>
+<h2>Сначала реши на бумаге</h2>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Действие</th>
+<th>Откуда можно</th>
+<th>Куда попадём</th>
+<th>Дополнительное условие</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Assign(team)</code></td>
+<td>Created</td>
+<td>Assigned</td>
+<td>Указана бригада</td>
+</tr>
+<tr class="even">
+<td><code>Start()</code></td>
+<td>Assigned</td>
+<td>InProgress</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>Complete(report)</code></td>
+<td>InProgress</td>
+<td>Completed</td>
+<td>Есть текст отчёта</td>
+</tr>
+<tr class="even">
+<td><code>Close()</code></td>
+<td>Completed</td>
+<td>Closed</td>
+<td>Мастер подтверждает приёмку вызовом метода</td>
+</tr>
+</tbody>
+</table></div>
+<p>Проведи пальцем от первой строки до последней. Если пропустить строку, следующий метод должен вернуть <code>false</code>. При отказе данные остаются прежними.</p>
+<p>Мы моделируем порядок действий. Кто именно сидит за клавиатурой, программа пока не проверяет. В полном «ТОиР-Проф» права пользователя проверяет сервер. Здесь оставили основной путь заявки без отмены и ожидания материалов.</p>
+<div class="sim" id="state">
+<div class="eyebrow">ОПЫТ 02 &nbsp; / &nbsp; СОСТОЯНИЕ</div>
+<h3>Попробуй закрыть заявку раньше времени</h3>
+<p>Начни с кнопки «Принять». Затем пройди путь правильно. Сдай пустой отчёт и посмотри, изменится ли статус.</p>
+<div class="line" id="rail"><span>Created</span><span>Assigned</span><span>InProgress</span><span>Completed</span><span>Closed</span></div>
+<label for="report">Что сделала бригада?</label><input type="text" id="report" maxlength="120" placeholder="Например, заменили ремень">
+<div class="actions"><button data-act="0">Назначить</button><button data-act="1">Начать</button><button data-act="2">Сдать отчёт</button><button data-act="3">Принять</button><button class="minor" id="reset">Сначала</button></div>
+<p class="msg" id="result" aria-live="polite">Заявка создана. Выбери действие.</p>
+<p class="saved" id="saved">В карточке пока нет отчёта.</p>
+</div>
+<h2>Напиши два метода</h2>
+<p><strong>1.</strong> Добавь в <code>WorkOrder</code> новое свойство рядом с <code>Team</code>.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Report</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span></code></pre></div>
+<p><strong>2.</strong> Напиши <code>public bool Complete(string report)</code>. Посмотри на <code>Assign</code>. Подход тот же. Сначала проверь статус и текст. Затем сохрани отчёт и измени статус. Пустой отчёт не должен завершать ремонт.</p>
+<p><strong>3.</strong> Напиши <code>public bool Close()</code>. Возьми за образец <code>Start</code>. Найди в таблице единственное состояние, из которого разрешена приёмка.</p>
+<details>
+<summary>Подсказка 1. Застрял на условии для отчёта</summary>
+
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">report</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Только после этой проверки выполни <code>Report = report;</code>. Иначе даже ошибочная попытка изменит карточку.</p>
+</details>
+
+<details>
+<summary>Подсказка 2. Чем отличаются два похожих слова?</summary>
+
+<p><code>Complete</code> — действие бригады. «Мы закончили». <code>Completed</code> — состояние, в котором заявка ждёт приёмки. Метод <code>Close</code> переводит её из <code>Completed</code> в <code>Closed</code>.</p>
+</details>
+
+<h2>Проверь, удалось ли обмануть программу</h2>
+<p>Замени код опыта в <code>Main</code>. Обрати внимание на вторую строку. Здесь снова используется открытие из шага 2.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Закрыть сразу? {order.Close()}"</span><span class="p">);</span>
+<span class="n">order</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="n">crew</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Сдать пустой отчёт? {crew.Complete("</span><span class="w">   </span><span class="s">")}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Сдать отчёт? {crew.Complete("</span><span class="n">Заменили</span><span class="w"> </span><span class="n">ремень</span><span class="s">")}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Мастер принял работу? {order.Close()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Закрыть повторно? {order.Close()}"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Отчёт бригады — {order.Report}"</span><span class="p">);</span></code></pre></div>
+<details>
+<summary>Должно получиться</summary>
+
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>Закрыть сразу? False
+Сдать пустой отчёт? False
+№17 | EQ-001 | InProgress
+Сдать отчёт? True
+№17 | EQ-001 | Completed
+Мастер принял работу? True
+Закрыть повторно? False
+№17 | EQ-001 | Closed
+Отчёт бригады — Заменили ремень</code></pre></div>
+<p>После пустого отчёта заявка всё ещё в работе. После нормального отчёта она выполнена. Только мастер в нашем сценарии вызывает <code>Close()</code>.</p>
+</details>
+
+<h2>Вызов на внимательность</h2>
+<p>Между первым успешным закрытием и последним выводом отчёта вставь одну строку.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">crew</span><span class="p">.</span><span class="n">Complete</span><span class="p">(</span><span class="s">"Всё сделали ещё вчера"</span><span class="p">));</span></code></pre></div>
+<p>Какие <strong>две</strong> вещи нужно увидеть, чтобы убедиться в сохранности отчёта?</p>
+<details>
+<summary>Ответ</summary>
+
+<p>Метод вернул <code>False</code>, и в конце по-прежнему напечатано «Заменили ремень». Если ответ правильный, а текст изменился, ты сохраняешь отчёт до проверки условий. Перенеси присваивание ниже ветки с <code>return false</code>.</p>
+</details>
+
+<p>Удали временный вызов. Если <code>Close()</code> проходит до сдачи отчёта, сверь его условие с последней строкой таблицы. Если пустой отчёт принимается, попробуй три пробела и проверь, используешь ли ты <code>IsNullOrWhiteSpace</code>.</p>
+<p><strong>Вопрос на понимание.</strong> Почему флага <code>bool IsDone</code> с ответами «да» и «нет» нам уже мало?</p>
+<details>
+<summary>Сверить ответ</summary>
+
+<p>Мы хотим различать как минимум три ситуации. Работы идут, работы закончены и ждут приёмки, работа принята. Для одного флага это уже на одно состояние больше, чем он может хранить.</p>
+</details>
+<details class="solution"><summary>Сверить решение шага 4</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WorkOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">crew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Закрыть сразу? {order.Close()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">order</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">crew</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Сдать пустой отчёт? {crew.Complete("</span><span class="w">   </span><span class="s">")}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Сдать отчёт? {crew.Complete("</span><span class="n">Заменили</span><span class="w"> </span><span class="n">ремень</span><span class="s">")}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Мастер принял работу? {order.Close()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Закрыть повторно? {order.Close()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Отчёт бригады — {order.Report}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">OrderStatus</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Team</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Report</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Assign</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">team</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">team</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">team</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Complete</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">report</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">report</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">report</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Close</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Closed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>OrderStatus.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">OrderStatus</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Created</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Assigned</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InProgress</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Completed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p3">← Назад</a><label><input class="done" type="checkbox" value="4"> Этап пройден</label><a class="next" href="#p5">Дальше &nbsp; →</a></footer></article>
+<article id="p5" data-i="5"><header><div class="label">ШАГ 05 &nbsp; / &nbsp; 18 МИНУТ</div><h1>Один порядок работы, два вида заявок</h1><p class="lead">Абстракция и наследование</p></header><p>Мастеру нужно увидеть на табло две заявки. У аварийной важна причина отказа, у плановой — вид обслуживания. Порядок назначения бригады и приёмки у обеих одинаковый.</p>
+<p>Скажи вслух, какую ошибку легче допустить через месяц, если скопировать весь файл <code>WorkOrder.cs</code> два раза и исправить правило закрытия только в одной копии.</p>
+<h2>Разложи карточки</h2>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Общее для обеих</th>
+<th>Только у аварийной</th>
+<th>Только у плановой</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Номер, станок, статус, бригада, отчёт</td>
+<td>Причина аварии</td>
+<td>Вид ТО</td>
+</tr>
+<tr class="even">
+<td>Назначить, начать, завершить, принять</td>
+<td>Показать причину</td>
+<td>Показать вид ТО</td>
+</tr>
+</tbody>
+</table></div>
+<p>Мы выбрали только то, что нужно диспетчеру от любой заявки. Это <strong>абстракция</strong>. Как именно устроен станок и сколько зубьев у ремня, табло знать не нужно.</p>
+<h2>Действие 1. Сохрани общее</h2>
+<p>В <code>WorkOrder.cs</code> внеси <strong>три изменения</strong>.</p>
+<ol type="1">
+<li>Заголовок класса замени на <code>public abstract class WorkOrder</code>.</li>
+<li>В заголовке конструктора замени <code>public</code> на <code>protected</code>. Получится <code>protected WorkOrder(int number, string equipmentCode)</code>. Тело оставь как есть. Слово <code>protected</code> позволяет наследникам вызвать этот конструктор для заполнения общих свойств.</li>
+<li>Перед последней скобкой класса добавь строку ниже. Здесь в конце стоит точка с запятой.</li>
+</ol>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">();</span></code></pre></div>
+<p>Прочитай её так. «Любая конкретная заявка должна уметь вернуть текст с подробностями». Способ получения текста задаст каждый вид заявки.</p>
+<p>Сейчас <code>dotnet run</code> покажет <code>CS0144</code> на старом <code>new WorkOrder(...)</code>. Так и задумано. Базовый класс стал абстрактным. После создания двух конкретных видов мы заменим старый опыт.</p>
+<h2>Действие 2. Создай аварийную заявку по образцу</h2>
+<p>В новом файле <code>EmergencyOrder.cs</code> набери этот класс.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">EmergencyOrder</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Cause</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">EmergencyOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">cause</span><span class="p">)</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Cause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Авария. Причина — {Cause}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Фрагмент</th>
+<th>Как прочитать</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>: WorkOrder</code></td>
+<td>Аварийная заявка является разновидностью заявки. Ей доступны общие свойства и методы</td>
+</tr>
+<tr class="even">
+<td><code>: base(number, equipmentCode)</code></td>
+<td>Вызови конструктор родителя. Он уже знает, как запомнить номер и станок</td>
+</tr>
+<tr class="odd">
+<td><code>Cause = cause;</code></td>
+<td>Сохрани то, что важно именно для аварии</td>
+</tr>
+<tr class="even">
+<td><code>override</code></td>
+<td>Здесь написано, как выполнить обещанный метод для этого вида заявки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это <strong>наследование</strong>. В новом файле нет кода назначения бригады. Метод <code>Assign</code> уже есть у родительского класса.</p>
+<h2>Действие 3. Плановая заявка — твоя</h2>
+<p>Создай <code>PlannedOrder.cs</code>. Не копируй туда методы <code>Start</code>, <code>Complete</code> и <code>Close</code>.</p>
+<ul>
+<li>Назови класс <code>PlannedOrder</code> и унаследуй его от <code>WorkOrder</code>.</li>
+<li>Добавь свойство <code>public string ServiceType { get; }</code>.</li>
+<li>Передай конструктору <code>int number</code>, <code>string equipmentCode</code> и <code>string serviceType</code>. Первые два значения дай родительскому конструктору. Третье сохрани в свойстве.</li>
+<li>Пусть <code>GetDetails()</code> для вида <code>TO-1</code> вернёт «Плановое ТО. Вид — TO-1». Используй значение свойства, чтобы работал и другой вид ТО.</li>
+</ul>
+<details>
+<summary>Подсказка. Начало конструктора</summary>
+
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="nf">PlannedOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">serviceType</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ServiceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serviceType</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Если при сборке ты видишь <code>CS0534</code>, компилятор напоминает про <code>GetDetails()</code>. Заголовок метода возьми у аварийной заявки.</p>
+</details>
+
+<h2>Проверь оба вида</h2>
+<p>Замени прошлый опыт в <code>Main</code> целиком.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">urgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EmergencyOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">,</span><span class="w"> </span><span class="s">"оборвался ремень"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlannedOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">,</span><span class="w"> </span><span class="s">"TO-1"</span><span class="p">);</span>
+
+<span class="n">urgent</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="n">urgent</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">urgent</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">urgent</span><span class="p">.</span><span class="n">GetDetails</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">planned</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">planned</span><span class="p">.</span><span class="n">GetDetails</span><span class="p">());</span></code></pre></div>
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>№17 | EQ-001 | InProgress
+Авария. Причина — оборвался ремень
+№18 | EQ-006 | Created
+Плановое ТО. Вид — TO-1</code></pre></div>
+<h2>Сломай сам</h2>
+<p>Поменяй только <code>"TO-1"</code> на <code>"TO-2"</code> в <code>Main</code>. Если вывод остался прежним, в методе зашит готовый ответ. Подставь свойство <code>ServiceType</code>. Верни <code>"TO-1"</code>.</p>
+<p><strong>Если не сходится.</strong> <code>CS7036</code> у конструктора обычно означает, что не переданы аргументы в <code>base(...)</code>. При <code>CS0144</code> найди оставшийся вызов <code>new WorkOrder(...)</code>. Убедись, что в <code>Main</code> уже запускается новый опыт.</p>
+<p><strong>Вопрос напарнику.</strong> Бригада участвует в ремонте. Стоит ли писать <code>class Crew : WorkOrder</code>?</p>
+<details>
+<summary>Сверить ответ</summary>
+
+<p>Прочитай «бригада является заявкой». Сразу слышно, что это неверно. Бригаду <strong>назначают на</strong> заявку. В нашем примере заявка хранит название бригады в свойстве <code>Team</code>. Наследование подходит для отношения «является разновидностью».</p>
+</details>
+
+<p>В этой учебной модели считаем, что диспетчер уже передал заполненные причину и вид ТО. Проверку этих входных данных можно добавить после финала.</p>
+<details class="solution"><summary>Сверить решение шага 5</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">urgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EmergencyOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">,</span><span class="w"> </span><span class="s">"оборвался ремень"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlannedOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">,</span><span class="w"> </span><span class="s">"TO-1"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">urgent</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">urgent</span><span class="p">.</span><span class="n">GetDetails</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">planned</span><span class="p">.</span><span class="n">Describe</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">planned</span><span class="p">.</span><span class="n">GetDetails</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">OrderStatus</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Team</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Report</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Assign</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">team</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">team</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">team</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Complete</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">report</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">report</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">report</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Close</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Closed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div></details><details><summary>OrderStatus.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">OrderStatus</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Created</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Assigned</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InProgress</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Completed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span>
+<span class="p">}</span></code></pre></div></details><details><summary>EmergencyOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">EmergencyOrder</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Cause</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">EmergencyOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">cause</span><span class="p">)</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Cause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Авария. Причина — {Cause}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>PlannedOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlannedOrder</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">ServiceType</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">PlannedOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">serviceType</span><span class="p">)</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ServiceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serviceType</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Плановое ТО. Вид — {ServiceType}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p4">← Назад</a><label><input class="done" type="checkbox" value="5"> Этап пройден</label><a class="next" href="#p6">Дальше &nbsp; →</a></footer></article>
+<article id="p6" data-i="6"><header><div class="label">ШАГ 06 &nbsp; / &nbsp; 11 МИНУТ</div><h1>Одно табло на весь завод</h1><p class="lead">Полиморфизм</p></header><p>На шаге 5 для двух заявок понадобились четыре команды вывода. Когда заявок станет двести, диспетчеру понадобится общий список. Пусть табло спрашивает у каждой заявки одно и то же. «Что у тебя произошло?»</p>
+<h2>Собери список</h2>
+<p>В <code>Program.cs</code> после закрывающей скобки <code>Main</code>, но <strong>до последней скобки класса Program</strong>, добавь метод <code>PrintBoard</code>.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PrintBoard</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">WorkOrder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">orders</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">WorkOrder</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">orders</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{order.Describe()} | {order.GetDetails()}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Запись <code>List&lt;WorkOrder&gt;</code> читается «список заявок». В угловых скобках написано, что в него можно положить. Подходят оба наших вида, потому что каждый из них наследует <code>WorkOrder</code>. Цикл <code>foreach</code> берёт из списка по одной заявке и выполняет для неё код в фигурных скобках.</p>
+<p>Теперь полностью замени опыт внутри <code>Main</code> после кодировки.</p>
+<div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="kt">var</span><span class="w"> </span><span class="n">urgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EmergencyOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">,</span><span class="w"> </span><span class="s">"оборвался ремень"</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlannedOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">,</span><span class="w"> </span><span class="s">"TO-1"</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">WorkOrder</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">urgent</span><span class="p">,</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">urgent</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="n">urgent</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+<span class="n">planned</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №2"</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"08:10"</span><span class="p">);</span>
+<span class="n">PrintBoard</span><span class="p">(</span><span class="n">orders</span><span class="p">);</span>
+
+<span class="n">urgent</span><span class="p">.</span><span class="n">Complete</span><span class="p">(</span><span class="s">"Заменили ремень"</span><span class="p">);</span>
+<span class="n">urgent</span><span class="p">.</span><span class="n">Close</span><span class="p">();</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"09:15"</span><span class="p">);</span>
+<span class="n">PrintBoard</span><span class="p">(</span><span class="n">orders</span><span class="p">);</span></code></pre></div>
+<p>В строке с <code>new List&lt;WorkOrder&gt;</code> создаётся сам список. В фигурных скобках мы перечислили первые два элемента. Если позвонят ещё раз, в готовый список можно будет добавить очередную заявку методом <code>Add</code>.</p>
+<p><strong>Перед запуском.</strong> В списке два объекта. Как думаешь, в 09:15 первая строка всё ещё будет показывать «В работе»? Мы ведь добавили заявку в список ещё до ремонта и ни разу не заменяли её в нём.</p>
+<details>
+<summary>Должно получиться</summary>
+
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>08:10
+№17 | EQ-001 | InProgress | Авария. Причина — оборвался ремень
+№18 | EQ-006 | Assigned | Плановое ТО. Вид — TO-1
+09:15
+№17 | EQ-001 | Closed | Авария. Причина — оборвался ремень
+№18 | EQ-006 | Assigned | Плановое ТО. Вид — TO-1</code></pre></div>
+<p>В списке хранится ссылка на тот же объект, к которому мы обращаемся через <code>urgent</code>. Это ответ на загадку из шага 2. После ремонта в списке видны все изменения.</p>
+</details>
+
+<h2>Найди точку выбора</h2>
+<p>Прочитай строку <code>foreach (WorkOrder order in orders)</code>. В обоих проходах переменная называется <code>order</code>. В обоих проходах мы вызываем <code>order.GetDetails()</code>. Почему строки разные?</p>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Что сейчас лежит в списке</th>
+<th>Какой код выполнится</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Объект <code>EmergencyOrder</code></td>
+<td><code>GetDetails()</code> из <code>EmergencyOrder.cs</code></td>
+</tr>
+<tr class="even">
+<td>Объект <code>PlannedOrder</code></td>
+<td><code>GetDetails()</code> из <code>PlannedOrder.cs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Когда программа вызывает переопределённый метод, она выбирает его реализацию по фактическому типу объекта. Это <strong>полиморфизм</strong>. Табло работает с любым видом заявки, который выполняет обещание <code>WorkOrder</code>.</p>
+<div class="sim" id="board">
+<div class="eyebrow">ОПЫТ 03 &nbsp; / &nbsp; ПОЛИМОРФИЗМ</div>
+<h3>Какой файл откроет отладчик?</h3>
+<p>Представь, что ты остановился на строке <code>order.GetDetails()</code>. В переменной <code>order</code> сейчас <strong id="kind">аварийная заявка №17</strong>. В чей метод мы попадём?</p>
+<div class="pick"><button data-file="0">WorkOrder.cs</button><button data-file="1">EmergencyOrder.cs</button><button data-file="2">PlannedOrder.cs</button></div>
+<p id="answer" class="msg" aria-live="polite">Выбери файл, в котором выполняется метод.</p>
+<button class="minor" id="swap">Другой объект →</button>
+</div>
+<h2>Сломай сам</h2>
+<p>В <code>PlannedOrder.GetDetails()</code> временно добавь в начало возвращаемого текста слово «КАЛЕНДАРЬ». Запусти. Сколько строк изменилось? В каких снимках табло?</p>
+<details>
+<summary>Сверить ответ</summary>
+
+<p>Изменятся две строки заявки №18, в 08:10 и 09:15. У №17 вызывается другой метод. Удали временное слово.</p>
+</details>
+
+<p><strong>Если не сходится.</strong> При ошибке <code>CS0103</code> проверь написание <code>PrintBoard</code>. Если появилась <code>CS0116</code>, метод мог оказаться за пределами класса <code>Program</code>. Если у №17 в 09:15 остался статус <code>InProgress</code>, проверь, что в <code>Complete</code> передан текст и вызов стоит перед <code>Close</code>.</p>
+<p><strong>Последний вопрос.</strong> Где в табло написано «если это авария, покажи причину»? Если нашёл такой <code>if</code>, сравни свой метод с примером. Проверить ответ на деле поможет третий звонок.</p>
+<details class="solution"><summary>Сверить решение шага 6</summary><p>Сначала попробуй сам. Раскрой только тот файл, с которым возникла трудность.</p><details><summary>Program.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Text</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">urgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EmergencyOrder</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-001"</span><span class="p">,</span><span class="w"> </span><span class="s">"оборвался ремень"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlannedOrder</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="s">"EQ-006"</span><span class="p">,</span><span class="w"> </span><span class="s">"TO-1"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">WorkOrder</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">urgent</span><span class="p">,</span><span class="w"> </span><span class="n">planned</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №1"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">planned</span><span class="p">.</span><span class="n">Assign</span><span class="p">(</span><span class="s">"Бригада №2"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"08:10"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">PrintBoard</span><span class="p">(</span><span class="n">orders</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Complete</span><span class="p">(</span><span class="s">"Заменили ремень"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">urgent</span><span class="p">.</span><span class="n">Close</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">"09:15"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">PrintBoard</span><span class="p">(</span><span class="n">orders</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PrintBoard</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">WorkOrder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">orders</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">WorkOrder</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">orders</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{order.Describe()} | {order.GetDetails()}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>WorkOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">OrderStatus</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Team</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Report</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="nf">WorkOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EquipmentCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Describe</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"№{Number} | {EquipmentCode} | {Status}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Assign</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">team</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Created</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">team</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Team</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">team</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Assigned</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Complete</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">report</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">IsNullOrWhiteSpace</span><span class="p">(</span><span class="n">report</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">report</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Close</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Completed</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OrderStatus</span><span class="p">.</span><span class="n">Closed</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">abstract</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div></details><details><summary>OrderStatus.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">OrderStatus</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Created</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Assigned</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InProgress</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Completed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span>
+<span class="p">}</span></code></pre></div></details><details><summary>EmergencyOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">EmergencyOrder</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Cause</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">EmergencyOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">cause</span><span class="p">)</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Cause</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Авария. Причина — {Cause}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details><details><summary>PlannedOrder.cs</summary><div class="snippet csharp"><div class="row"><span>C#</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PlannedOrder</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WorkOrder</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">ServiceType</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">PlannedOrder</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">serviceType</span><span class="p">)</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">equipmentCode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ServiceType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serviceType</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">GetDetails</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Плановое ТО. Вид — {ServiceType}"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div></details></details><footer><a class="prev" href="#p5">← Назад</a><label><input class="done" type="checkbox" value="6"> Этап пройден</label><a class="next" href="#p7">Дальше &nbsp; →</a></footer></article>
+<article id="p7" data-i="7"><header><div class="label">ФИНАЛ &nbsp; / &nbsp; 15 МИНУТ</div><h1>Третий звонок</h1><p class="lead">Самостоятельная задача</p></header><p>08:12. Из третьего цеха поступило сообщение. У электродвигателя <code>EQ-013</code> появился посторонний шум. Мастер завёл заявку №19 на текущий ремонт. Теперь в 09:15 на табло должно быть три строки.</p>
+<p>Напарник берёт роль эксперта. Он выбирает текст неисправности и проверяет твоё решение. Потом поменяйтесь ролями.</p>
+<h2>Условия</h2>
+<ol type="1">
+<li>Начни с рабочего шага 6. Добавь новый файл <code>CurrentOrder.cs</code>.</li>
+<li>У текущего ремонта есть свойство <code>Defect</code>. Номер и станок по-прежнему хранит родитель.</li>
+<li>В <code>Main</code> добавь новую заявку <strong>после первого вывода табло и до второго</strong>. Назначь «Бригада №3» и начни работу по заявке.</li>
+<li>Не меняй <code>WorkOrder.cs</code>, <code>EmergencyOrder.cs</code>, <code>PlannedOrder.cs</code> и метод <code>PrintBoard</code>. Не добавляй проверки типа заявки через <code>if</code> или <code>switch</code>.</li>
+</ol>
+<h2>Контрольный снимок в 09:15</h2>
+<div class="snippet text"><div class="row"><span>Вывод</span><button type="button" class="copy">Копировать</button></div><pre tabindex="0"><code>09:15
+№17 | EQ-001 | Closed | Авария. Причина — оборвался ремень
+№18 | EQ-006 | Assigned | Плановое ТО. Вид — TO-1
+№19 | EQ-013 | InProgress | Текущий ремонт. Дефект — посторонний шум</code></pre></div>
+<p>В 08:10 на табло должны остаться две заявки. У №17 по-прежнему есть отчёт бригады, а №18 ждёт начала работ. Все три объекта живут независимо.</p>
+<details>
+<summary>Подсказка 1. С какого файла взять пример?</summary>
+
+<p>Посмотри на <code>PlannedOrder.cs</code>. Вместо вида ТО у нового класса будет описание неисправности. Конструктор должен называться так же, как новый класс.</p>
+</details>
+
+<details>
+<summary>Подсказка 2. Объект создал, а табло пустует</summary>
+
+<p>Создать заявку и добавить её в список — два разных действия. Если переменная называется <code>current</code>, строка <code>orders.Add(current);</code> передаст в список ссылку на неё.</p>
+</details>
+
+<h2>Эксперт проверяет три вещи</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" class="task"> Поменяй причину обращения №19 на «вибрация корпуса» только в месте создания объекта. Измениться должна одна строка второго снимка.</label></li>
+<li><label><input type="checkbox" class="task"> Попробуй закрыть №19 без отчёта. Метод должен вернуть <code>False</code>, заявка должна остаться <code>InProgress</code>.</label></li>
+<li><label><input type="checkbox" class="task"> Покажи, где хранится общее правило закрытия. Объясни, почему новый вид заявки появился на табло без правки цикла.</label></li>
+</ul>
+<p>После проверки верни исходный текст дефекта и убери временный вывод. Для сдачи пришли в Discord снимок двух состояний табло и закончи фразу «Я добавил новый вид заявки, а табло осталось прежним, потому что…».</p>
+<h2>Если закончил раньше</h2>
+<p>Добавь состояние <code>WaitingForMaterials</code> и метод <code>PauseForMaterials()</code>. Остановить можно только начатую работу. Пока нет материалов, сдавать отчёт нельзя. Продумай, какой существующий метод можно научить возобновлять работу, сохранив запрет повторного старта. Покажи, что и после паузы закрытие проходит только через приёмку.</p>
+<h2>Объясни своими словами</h2>
+<div class="twrap"><table>
+<thead>
+<tr class="header">
+<th>Слово</th>
+<th>Где показать в своей программе</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Класс</td>
+<td>Открой описание одного конкретного вида заявки</td>
+</tr>
+<tr class="even">
+<td>Объект</td>
+<td>Покажи одну строку с <code>new</code> и назови созданную заявку</td>
+</tr>
+<tr class="odd">
+<td>Ссылка</td>
+<td>Покажи, как одна заявка доступна через переменную и список</td>
+</tr>
+<tr class="even">
+<td>Инкапсуляция</td>
+<td>Найди проверку, которая спасла старый отчёт</td>
+</tr>
+<tr class="odd">
+<td>Абстракция</td>
+<td>Назови, что табло знает обо всех заявках</td>
+</tr>
+<tr class="even">
+<td>Наследование</td>
+<td>Покажи, откуда у третьего вида появился метод <code>Close()</code></td>
+</tr>
+<tr class="odd">
+<td>Полиморфизм</td>
+<td>Найди один вызов, дающий три разных описания</td>
+</tr>
+</tbody>
+</table></div>
+<p>Попробуй объяснить это одногруппнику на примере заявки №19, закрыв таблицу. Если он сможет предсказать, что произойдёт после следующего вызова метода, объяснение сработало.</p>
+<footer><a class="prev" href="#p6">← Назад</a><label><input class="done" type="checkbox" value="7"> Этап пройден</label><a class="next" href="#p0">К началу ↑</a></footer></article>
+<p class="fine">C# Campus · Заявка №17 · Учебная модель для .NET 10</p></main></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const page=all('article'), links=all('.step'), done=all('.done'), checks=all('.task');
+const key='csharp-campus-order17-v1';
+const nav=$('#nav'), menu=$('.mobnav');
+function openMenu(on){nav.classList.toggle('show',on);menu.setAttribute('aria-expanded',String(on));}
+menu.onclick=()=>openMenu(!nav.classList.contains('show'));
+function display(){
+ const k=/^#p[0-7]$/.test(location.hash)?Number(location.hash.slice(-1)):0;
+ page.forEach((p,i)=>p.hidden=i!==k);
+ links.forEach((a,i)=>i===k?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
+ menu.textContent='Этапы · '+links[k].querySelector('span').textContent+' ▾';
+ openMenu(false);window.scrollTo(0,0);
+}
+document.documentElement.classList.add('js');
+addEventListener('hashchange',display);display();
+links.forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)display()}));
+let state=[];
+try{state=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(state)) state=[];}catch{}
+const boxes=done.concat(checks);
+function progress(){
+ let count=0;
+ done.forEach((d,i)=>{
+  if(d.checked)count++;
+  links[i+1].classList.toggle('pass',d.checked);
+  links[i+1].querySelector('b').textContent=d.checked?'✓':String(i+1);
+ });
+ $('#tally').textContent=count+' из 7';$('#bar').style.width=(count/7*100)+'%';
+}
+boxes.forEach((box,i)=>{box.checked=Boolean(state[i]);box.onchange=()=>{progress();try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)))}catch{}}});progress();
+all('.copy').forEach(btn=>btn.onclick=async()=>{
+ const code=btn.closest('.snippet').querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent);btn.textContent='Скопировано';}
+ catch{const sel=window.getSelection();sel.removeAllRanges();const r=document.createRange();r.selectNodeContents(code);sel.addRange(r);btn.textContent='Выделено · Ctrl+C';}
+ setTimeout(()=>btn.textContent='Копировать',1900);
+});
+function msg(el,text,status=''){el.className='msg '+status;el.textContent=text;}
+let master,crew,shared=false;
+function showCards(){
+ $('#cref').textContent=crew.id;
+ for(const [selector,o] of [['#mstate',master],['#cstate',crew]]){
+   $(selector).textContent=o.status;$(selector).classList.toggle('active',o.status==='В работе');
+ }
+}
+function chooseMode(mode){
+ shared=mode;master={id:'Карточка А',status:'Создана'};
+ crew=shared?master:{id:'Карточка Б',status:'Создана'};
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(Boolean(+b.dataset.mode)===shared)));
+ showCards();
+ msg($('#refmsg'),shared?'Теперь обе переменные ведут к карточке А.':'Номер у обеих заявок — 17. Буквы А и Б обозначают разные объекты в памяти.');
+}
+all('[data-mode]').forEach(b=>b.onclick=()=>chooseMode(Boolean(+b.dataset.mode)));
+$('#refreset').onclick=()=>chooseMode(shared);
+$('#change').onclick=()=>{crew.status='В работе';showCards();msg($('#refmsg'),master===crew?'ReferenceEquals → True. Мы изменили одну карточку. Это видно по обеим ссылкам.':'ReferenceEquals → False. Изменилась только карточка Б. Теперь выбери crew = master и повтори опыт.','ok')};
+chooseMode(false);
+let stage=0;
+const statuses=all('#rail span'), actions=['Assign','Start','Complete','Close'];
+function showStage(){statuses.forEach((s,i)=>s.classList.toggle('on',i===stage))}
+showStage();
+all('[data-act]').forEach(b=>b.onclick=()=>{
+ let target=Number(b.dataset.act),r=$('#report').value;
+ const result=$('#result');
+ if(stage!==target){msg(result,actions[target]+' → False. Нужен статус '+statuses[target].textContent+'. Сейчас '+statuses[stage].textContent+'. Карточка осталась прежней.','no');return;}
+ if(target===2&&!r.trim()){msg(result,'Complete → False. Введи текст отчёта. Заявка остаётся в работе.','no');return;}
+ if(target===2)$('#saved').textContent='Сохранённый отчёт — '+r;
+ stage++;showStage();
+ msg(result,actions[target]+' → True. '+['','Назначена Бригада №1.','Ремонт начался.','Работа выполнена. Теперь её принимает мастер.','Заявка закрыта. Попробуй сдать другой отчёт.'][stage],'ok');
+});
+$('#reset').onclick=()=>{stage=0;showStage();$('#report').value='';$('#saved').textContent='В карточке пока нет отчёта.';msg($('#result'),'Заявка создана. Выбери действие.')};
+let kind=1;
+$('#swap').onclick=()=>{kind=3-kind;$('#kind').textContent=kind===1?'аварийная заявка №17':'плановая заявка №18';msg($('#answer'),'Выбери файл, в котором выполняется метод.')};
+all('[data-file]').forEach(b=>b.onclick=()=>{
+ const f=Number(b.dataset.file);
+ msg($('#answer'),f===kind?'Верно. '+(kind===1?'У аварийной заявки читается Cause.':'У плановой заявки читается ServiceType.'):f===0?'В базовом классе у GetDetails нет тела. Найди класс с реализацией override.':'Этот метод сработал бы для другого вида заявки. Посмотри, объект какого класса создан через new.',f===kind?'ok':'no');
+});
+
+</script></body></html>
